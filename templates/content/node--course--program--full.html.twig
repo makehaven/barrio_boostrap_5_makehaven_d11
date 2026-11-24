@@ -16,7 +16,7 @@
  *  - the body, which may carry [[COURSE_UPCOMING]] where the cohort list
  *    should sit (preprocess_field swaps it in); if it does not, the list is
  *    appended after the body;
- *  - badges earned, coaches, and the follow/notify control.
+ *  - badges earned, instructors, and the follow/notify control.
  * No "teach this" offer: instructor_companion already skips programs.
  *
  * Variables (see barrio_boostrap_5_makehaven_d11_preprocess_node__course()):
@@ -91,7 +91,7 @@
 
     {% if workshop_instructors %}
       <section class="mh-program__coaches mb-5">
-        <h2 class="section-title text-center mb-4">{{ workshop_instructors|length == 1 ? 'Your coach'|t : 'Your coaches'|t }}</h2>
+        <h2 class="section-title text-center mb-4">{{ workshop_instructors|length == 1 ? 'Your instructor'|t : 'Your instructors'|t }}</h2>
         {% include '@barrio_boostrap_5_makehaven_d11/content/course-instructors.html.twig' with { instructors: workshop_instructors } only %}
       </section>
     {% endif %}
