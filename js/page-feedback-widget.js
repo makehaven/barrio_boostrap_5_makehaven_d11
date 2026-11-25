@@ -271,21 +271,6 @@
       document.body.appendChild(panel);
     }
 
-    function chatbotMobileOffsetPx() {
-      // The ai_chatbot widget ships a fixed-position bar that overlaps the
-      // bottom-right corner on mobile. Lift the feedback button above it.
-      // Measure the visible header strip (.ai-deepchat--header) — the outer
-      // .chat-container reports the full panel height even when collapsed
-      // because it just translates off-screen rather than hiding.
-      var header = document.querySelector('.chat-container .ai-deepchat--header');
-      if (!header) {
-        return 0;
-      }
-      var rect = header.getBoundingClientRect();
-      var h = rect && rect.height > 0 ? rect.height : 56;
-      return Math.round(h) + 12; // 12px breathing room.
-    }
-
     function applyPlacement() {
       var mobile = window.innerWidth < 768;
 
@@ -308,8 +293,11 @@
       toggle.style.whiteSpace = 'nowrap';
 
       if (mobile) {
+        // Website feedback sits at the bottom, Chat above it (JR 2026-11-25:
+        // chat is the button members want; feedback is the corner fallback).
+        // The chat pill reads --mh-feedback-lift (askred.css) to clear it.
         widget.style.right = '1rem';
-        widget.style.bottom = 'calc(1rem + ' + chatbotMobileOffsetPx() + 'px)';
+        widget.style.bottom = '1rem';
         widget.style.top = 'auto';
         widget.style.transform = 'none';
 
@@ -320,8 +308,11 @@
         toggle.style.writingMode = 'horizontal-tb';
         toggle.style.transform = 'none';
         toggle.style.letterSpacing = '0';
+        var pillHeight = toggle.getBoundingClientRect().height || 44;
+        document.documentElement.style.setProperty('--mh-feedback-lift', Math.round(pillHeight + 12) + 'px');
       }
       else {
+        document.documentElement.style.removeProperty('--mh-feedback-lift');
         widget.style.right = '0';
         widget.style.bottom = 'auto';
         widget.style.top = '58%';
@@ -339,17 +330,6 @@
 
     applyPlacement();
     window.addEventListener('resize', applyPlacement);
-    // The chatbot widget loads asynchronously; re-apply once it lands so the
-    // mobile offset can pick up its rendered height.
-    if ('MutationObserver' in window) {
-      var chatObserver = new MutationObserver(function () {
-        if (document.querySelector('.chat-container')) {
-          applyPlacement();
-        }
-      });
-      chatObserver.observe(document.body, { childList: true, subtree: true });
-    }
-
     panel.style.position = 'fixed';
     panel.style.top = '0';
     panel.style.right = '0';
