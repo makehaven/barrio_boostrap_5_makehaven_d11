@@ -85,6 +85,48 @@ nav#navbar-top .menu--account .nav-link:focus {
   background: transparent;
 }
 
+/* Language switcher (core "Language switcher" block, English / Español).
+   Bootstrap's `.row > *` makes every top-header block full width, which put
+   the switcher on a row of its own, and its links inherited brand red on the
+   red strip (invisible). Small white links like "Signed in as", at the end of
+   the member strip. */
+nav#navbar-top .region-top-header > .block-language {
+  width: auto;
+  flex: 0 0 auto;
+  order: 10;
+  align-self: center;
+}
+
+nav#navbar-top .region-top-header:has(> .block-language) > .mh-member-return {
+  width: auto;
+  flex: 1 1 0;
+}
+
+nav#navbar-top .block-language .links-inline {
+  flex-wrap: nowrap;
+  gap: var(--mh-space-2xs);
+}
+
+nav#navbar-top .block-language .nav-link {
+  padding: 0 var(--mh-space-2xs);
+  font-size: 0.8125rem;
+}
+
+nav#navbar-top .block-language a.language-link {
+  color: var(--mh-color-surface);
+  text-decoration: underline;
+}
+
+nav#navbar-top .block-language a.language-link.is-active {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav#navbar-top .block-language a.language-link:focus-visible {
+  outline: 2px solid var(--mh-color-surface);
+  outline-offset: 2px;
+}
+
 .navbar {
   padding: var(--mh-space-sm) 0;
 }
