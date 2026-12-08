@@ -113,9 +113,9 @@
     success.style.flexDirection = 'column';
     success.style.gap = '.75rem';
     success.innerHTML = [
-      '<h3 class="mh-feedback-panel__success-heading" style="margin:0;font-size:1.1rem;">Feedback sent</h3>',
-      '<p class="mh-feedback-panel__success-text" style="margin:0;color:#4b5563;">Thanks. Your report was submitted with this page context.</p>',
-      '<button type="button" class="mh-feedback-panel__reset" style="align-self:flex-start;border:0;border-radius:999px;background:#8b1919;color:#fff;padding:.7rem 1rem;font-weight:700;cursor:pointer;">Send another report</button>'
+      '<h3 class="mh-feedback-panel__success-heading" style="margin:0;font-size:1.1rem;">' + Drupal.t('Feedback sent') + '</h3>',
+      '<p class="mh-feedback-panel__success-text" style="margin:0;color:#4b5563;">' + Drupal.t('Thanks. Your report was submitted with this page context.') + '</p>',
+      '<button type="button" class="mh-feedback-panel__reset" style="align-self:flex-start;border:0;border-radius:999px;background:#8b1919;color:#fff;padding:.7rem 1rem;font-weight:700;cursor:pointer;">' + Drupal.t('Send another report') + '</button>'
     ].join('');
 
     panel.appendChild(success);
@@ -133,22 +133,22 @@
     wrapper = document.createElement('div');
     wrapper.className = 'mh-feedback-widget';
     wrapper.innerHTML = [
-      '<button type="button" class="mh-feedback-toggle" aria-expanded="false" aria-controls="mh-feedback-panel">Website feedback</button>',
+      '<button type="button" class="mh-feedback-toggle" aria-expanded="false" aria-controls="mh-feedback-panel">' + Drupal.t('Website feedback') + '</button>',
       '<div class="mh-feedback-overlay" hidden></div>',
-      '<aside id="mh-feedback-panel" class="mh-feedback-panel" hidden aria-label="Page feedback panel">',
+      '<aside id="mh-feedback-panel" class="mh-feedback-panel" hidden aria-label="' + Drupal.t('Page feedback panel') + '">',
       '  <div class="mh-feedback-panel__header">',
       '    <div>',
-      '      <h2 class="mh-feedback-panel__title">Website feedback</h2>',
-      '      <p class="mh-feedback-panel__lede">Problems with the website itself, answered on the <a href="/feedback-status" target="_blank" rel="noopener">feedback board</a> — in batches, over weeks. If you need an answer today, read on.</p>',
+      '      <h2 class="mh-feedback-panel__title">' + Drupal.t('Website feedback') + '</h2>',
+      '      <p class="mh-feedback-panel__lede">' + Drupal.t('Problems with the website itself, answered on the <a href=":board" target="_blank" rel="noopener">feedback board</a> — in batches, over weeks. If you need an answer today, read on.', {':board': '/feedback-status'}) + '</p>',
       '    </div>',
-      '    <button type="button" class="mh-feedback-panel__close" aria-label="Close feedback panel">&times;</button>',
+      '    <button type="button" class="mh-feedback-panel__close" aria-label="' + Drupal.t('Close feedback panel') + '">&times;</button>',
       '  </div>',
       '  <p class="mh-feedback-panel__summary"></p>',
       // No src yet: the form is a full authenticated page render, so loading
       // it on every pageview costs a hidden Drupal request per view and lets
       // redirects (login, T&C lock) land inside the frame unnoticed. The src
       // is assigned on first open.
-      '  <iframe class="mh-feedback-panel__frame" title="Website feedback form"></iframe>',
+      '  <iframe class="mh-feedback-panel__frame" title="' + Drupal.t('Website feedback form') + '"></iframe>',
       '</aside>'
     ].join('');
 
@@ -239,11 +239,11 @@
 
     var commentLabel = doc.querySelector('label[for="' + (commentField ? commentField.id : '') + '"]');
     if (commentLabel) {
-      commentLabel.textContent = 'What happened?';
+      commentLabel.textContent = Drupal.t('What happened?');
     }
 
     if (commentField) {
-      commentField.setAttribute('placeholder', 'Describe the problem, confusing part, or suggestion.');
+      commentField.setAttribute('placeholder', Drupal.t('Describe the problem, confusing part, or suggestion.'));
     }
   }
 
@@ -394,11 +394,11 @@
     }
 
     function showSuccess(message) {
-      showNotice('Feedback sent', message || 'Thanks. Your report was submitted with this page context.', 'Send another report');
+      showNotice(Drupal.t('Feedback sent'), message || Drupal.t('Thanks. Your report was submitted with this page context.'), Drupal.t('Send another report'));
     }
 
     function showUnavailable() {
-      showNotice('Feedback form unavailable', 'The feedback form could not be loaded right now. Please try again in a moment.', 'Try again');
+      showNotice(Drupal.t('Feedback form unavailable'), Drupal.t('The feedback form could not be loaded right now. Please try again in a moment.'), Drupal.t('Try again'));
     }
 
     function resetForm() {
@@ -479,7 +479,7 @@
       }
 
       message = doc.querySelector('.webform-confirmation__message, [data-drupal-messages] .messages__content, .messages--status, .messages');
-      showSuccess(message ? message.textContent.trim() : 'Thanks. Your report was submitted with this page context.');
+      showSuccess(message ? message.textContent.trim() : Drupal.t('Thanks. Your report was submitted with this page context.'));
     });
 
     if (isNonLiveRemoteEnv()) {
